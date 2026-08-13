@@ -7,7 +7,7 @@ let package = Package(
     name: "Diagnostics",
     platforms: [
         .macOS(.v13),
-        .iOS(.v16),
+        .iOS(.v15),
         .tvOS(.v14),
         .watchOS(.v6),
         .visionOS(.v1)],
