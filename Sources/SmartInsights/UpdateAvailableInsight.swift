@@ -21,15 +21,20 @@ struct UpdateAvailableInsight: SmartInsightProviding {
     init?(
         bundleIdentifier: String? = Bundle.main.bundleIdentifier,
         currentVersion: String = Bundle.appVersion,
-        itunesRegion: String = Locale.current.region?.identifier ?? "us",
+        itunesRegion: String = "",
         appMetadataCompletion: (() -> Result<AppMetadataResults, Error>)? = nil
     ) {
         guard let bundleIdentifier else { return nil }
         
         self.bundleIdentifier = bundleIdentifier
         self.currentVersion = currentVersion
-        self.itunesRegion = itunesRegion
         self.appMetadataCompletion = appMetadataCompletion
+        
+        if #available(iOS 16.0, *) {
+            self.itunesRegion = Locale.current.region?.identifier ?? "us"
+        } else {
+            self.itunesRegion = Locale.current.regionCode ?? "us"
+        }
     }
     
     func generateResult() async -> InsightResult? {
