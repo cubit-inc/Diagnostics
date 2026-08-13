@@ -102,9 +102,19 @@ public struct AppSystemMetadataReporter: DiagnosticsReporting {
             MetadataKey.device.rawValue: hardware,
             MetadataKey.system.rawValue: system,
             MetadataKey.freeSpace.rawValue: "\(Device.freeDiskSpace) of \(Device.totalDiskSpace)",
-            MetadataKey.deviceLanguage.rawValue: Locale.current.language.languageCode?.identifier ?? "Unknown",
             MetadataKey.appLanguage.rawValue: Locale.preferredLanguages[0]
         ]
+        
+        if #available(iOS 16.0, *) {
+            metadata = [
+                MetadataKey.deviceLanguage.rawValue: Locale.current.language.languageCode?.identifier ?? "Unknown",
+            ]
+        } else {
+            metadata = [
+                MetadataKey.deviceLanguage.rawValue: Locale.current.languageCode ?? "Unknown",
+            ]
+        }
+        
         #if os(iOS) && !targetEnvironment(macCatalyst)
             let cellularData = CTCellularData()
             metadata[MetadataKey.cellularAllowed.rawValue] = "\(cellularData.restrictedState)"
